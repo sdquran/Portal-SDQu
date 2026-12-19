@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portal SDQu</title>
+  <meta name="theme-color" content="#0F6E56">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Portal SDQu">
+
+  <!-- Ganti URL logo di bawah ini jika membuat untuk Portal MUBARAK -->
+  <link rel="icon" href="https://bioqu.id/uploads/galleries/2406642/27a0cbe700718ebb11b33e2714340d5f.png">
+  <link rel="apple-touch-icon" href="https://wsrv.nl/?url=https://bioqu.id/uploads/galleries/2406642/27a0cbe700718ebb11b33e2714340d5f.png&w=180&h=180&fit=contain&bg=ffffff&output=png">
+  <link rel="manifest" href="./manifest.json">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0F6E56; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #EAF3EE;
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: linear-gradient(150deg, #0C6B52, #1D9E75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      gap: 14px;
+      transition: opacity 0.35s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+    .sp-spin {
+      width: 26px;
+      height: 26px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: rot 0.8s linear infinite;
+    }
+    @keyframes rot { to { transform: rotate(360deg); } }
+
+    #pwa-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    #pwa-overlay.show { display: flex; }
+    @media (min-width: 520px) {
+      #pwa-overlay { align-items: center; }
+    }
+    .pwa-card {
+      background: #fff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 20px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.32);
+      text-align: center;
+      animation: popUp 0.25s ease;
+    }
+    @keyframes popUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .pwa-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #F4FBF8;
+      border: 1px solid #DCE8E2;
+      padding: 6px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+    .pwa-title { font-size: 18px; font-weight: 800; color: #15302A; margin-bottom: 6px; }
+    .pwa-desc { font-size: 13.5px; color: #5C6B65; line-height: 1.55; margin-bottom: 16px; }
+    .pwa-ios-box {
+      background: #F4F9F7;
+      border: 1px dashed #5DCAA5;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      font-size: 13px;
+      color: #1F2B27;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .pwa-btn-main {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0F6E56, #1D9E75);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 110, 86, 0.28);
+      margin-bottom: 8px;
+    }
+    .pwa-btn-main:active { transform: scale(0.98); }
+    .pwa-btn-sub {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #DCE8E2;
+      border-radius: 12px;
+      background: #fff;
+      color: #5C6B65;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #pwa-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      z-index: 10000;
+      background: #0F6E56;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease;
+      white-space: nowrap;
+    }
+    #pwa-toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div id="splash">
+    <img id="sp-logo" src="" alt="Logo">
+    <div id="sp-name" style="font-size:17px; font-weight:800; letter-spacing:0.3px;"></div>
+    <div class="sp-spin"></div>
+  </div>
+
+  <iframe id="app-frame" allow="clipboard-write; clipboard-read; camera; microphone" allowfullscreen></iframe>
+
+  <div id="pwa-overlay" onclick="if(event.target===this) tutupPopInstall()">
+    <div class="pwa-card">
+      <img id="pwa-logo" class="pwa-logo" src="" alt="Logo Aplikasi">
+      <div class="pwa-title" id="pwa-title">Pasang Aplikasi</div>
+      <div class="pwa-desc" id="pwa-desc">Pasang aplikasi ini di layar utama HP Anda agar akses lebih cepat, full-screen, dan praktis seperti aplikasi resmi.</div>
+      <div class="pwa-ios-box" id="pwa-ios-guide" style="display:none;">
+        <b>Cara pasang di iPhone / iPad (Safari):</b><br>
+        1. Ketuk ikon <b>Bagikan (⬆️)</b> di bagian bawah layar Safari.<br>
+        2. Geser ke bawah lalu pilih <b>"Tambah ke Layar Utama"</b> (Add to Home Screen).<br>
+        3. Ketuk <b>Tambah</b> di pojok kanan atas.
+      </div>
+      <button type="button" class="pwa-btn-main" id="btn-pwa-install" onclick="klikInstalPWA()">📲 Instal Aplikasi Sekarang</button>
+      <button type="button" class="pwa-btn-sub" onclick="tutupPopInstall()">Nanti Saja</button>
+    </div>
+  </div>
+
+  <div id="pwa-toast">✅ Aplikasi berhasil dipasang!</div>
+
+  <script>
+    /* ============================================================
+     * KONFIGURASI — GANTI 3 BARIS INI SESUAI PORTAL ANDA
+     * ============================================================ */
+    var CONFIG = {
+      namaAplikasi: 'Portal SDQu',
+      urlGas: 'https://script.google.com/macros/s/AKfycbxfgoauGewaFwDfZd8l0doQvTDoUj_y6qsOhCjtP7VJqFvMI4wGKUSrupM4dO-F53h6/exec',
+      urlLogo: 'https://bioqu.id/uploads/galleries/2406642/27a0cbe700718ebb11b33e2714340d5f.png'
+    };
+
+    document.title = CONFIG.namaAplikasi;
+    document.getElementById('sp-logo').src = CONFIG.urlLogo;
+    document.getElementById('sp-name').textContent = CONFIG.namaAplikasi;
+    document.getElementById('pwa-logo').src = CONFIG.urlLogo;
+    document.getElementById('pwa-title').textContent = 'Pasang ' + CONFIG.namaAplikasi;
+
+    var frame = document.getElementById('app-frame');
+    var splash = document.getElementById('splash');
+    frame.src = CONFIG.urlGas;
+    frame.onload = function() {
+      splash.classList.add('hide');
+      setTimeout(function() { splash.style.display = 'none'; }, 400);
+    };
+    setTimeout(function() {
+      splash.classList.add('hide');
+      setTimeout(function() { splash.style.display = 'none'; }, 400);
+    }, 6000);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
+
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                       window.navigator.standalone === true ||
+                       document.referrer.indexOf('android-app://') === 0;
+
+    var deferredPrompt = null;
+
+    function tampilPopInstall(modeIos) {
+      if (isStandalone) return;
+      var ov = document.getElementById('pwa-overlay');
+      var btn = document.getElementById('btn-pwa-install');
+      var iosBox = document.getElementById('pwa-ios-guide');
+      if (modeIos) {
+        btn.style.display = 'none';
+        iosBox.style.display = 'block';
+      } else {
+        btn.style.display = 'block';
+        iosBox.style.display = 'none';
+      }
+      ov.classList.add('show');
+    }
+
+    function tutupPopInstall() {
+      document.getElementById('pwa-overlay').classList.remove('show');
+    }
+
+    function showToast(txt) {
+      var t = document.getElementById('pwa-toast');
+      t.textContent = txt;
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 3500);
+    }
+
+    // Event ini HANYA muncul jika aplikasi BELUM terinstal (atau sudah dihapus/uninstall)
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      setTimeout(function() {
+        if (!isStandalone && deferredPrompt) {
+          tampilPopInstall(false);
+        }
+      }, 1500);
+    });
+
+    function klikInstalPWA() {
+      if (!deferredPrompt) {
+        tutupPopInstall();
+        return;
+      }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(choice) {
+        if (choice.outcome === 'accepted') {
+          tutupPopInstall();
+        }
+        deferredPrompt = null;
+      });
+    }
+
+    window.addEventListener('appinstalled', function() {
+      deferredPrompt = null;
+      tutupPopInstall();
+      showToast('✅ ' + CONFIG.namaAplikasi + ' berhasil dipasang!');
+    });
+
+    var ua = window.navigator.userAgent.toLowerCase();
+    var isIos = /iphone|ipad|ipod/.test(ua);
+    var isSafari = /safari/.test(ua) && !/crios|fxios|edgios/.test(ua);
+    if (isIos && isSafari && !isStandalone) {
+      setTimeout(function() { tampilPopInstall(true); }, 2000);
+    }
+  </script>
+</body>
+</html>
