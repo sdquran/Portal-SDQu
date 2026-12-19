@@ -1,0 +1,25 @@
+{
+  "name": "Portal SDQu",
+  "short_name": "Portal SDQu",
+  "description": "Portal Akademik, Absensi, Prestasi & Keuangan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F6E56",
+  "theme_color": "#0F6E56",
+  "icons": [
+    {
+      "src": "https://wsrv.nl/?url=https://bioqu.id/uploads/galleries/2406642/27a0cbe700718ebb11b33e2714340d5f.png&w=192&h=192&fit=contain&bg=ffffff&output=png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://wsrv.nl/?url=https://bioqu.id/uploads/galleries/2406642/27a0cbe700718ebb11b33e2714340d5f.png&w=512&h=512&fit=contain&bg=ffffff&output=png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
