@@ -10,13 +10,13 @@
   "theme_color": "#0F6E56",
   "icons": [
     {
-      "src": "https://wsrv.nl/?url=https://bioqu.id/uploads/galleries/2406642/27a0cbe700718ebb11b33e2714340d5f.png&w=192&h=192&fit=contain&bg=ffffff&cbg=ffffff&output=png",
+      "src": "./icon-192%20SDQu.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://wsrv.nl/?url=https://bioqu.id/uploads/galleries/2406642/27a0cbe700718ebb11b33e2714340d5f.png&w=512&h=512&fit=contain&bg=ffffff&cbg=ffffff&output=png",
+      "src": "./icon-512%20SDQu.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
